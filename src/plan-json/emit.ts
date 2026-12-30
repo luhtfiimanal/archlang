@@ -189,6 +189,7 @@ function emitRows(p: PlanBodyJson, L: string[], row: () => void = () => {}, plac
       line += ` floor boards ${num(b.width)}x${num(b.length)} joint ${num(b.joint)} along ${num(b.along)} origin (${num(b.origin.x)},${num(b.origin.y)})`;
     const uses = usesForRoom(r);
     if (uses.length > 0) line += ` uses ${uses.join(" ")}`;
+    if (r.floor_offset !== undefined) line += ` floor_offset ${num(r.floor_offset)}`;
     L.push(line);
   }
 
@@ -256,7 +257,7 @@ function wallsFromRooms(s: WallsFromRoomsJson): string {
       (c) =>
         `open ${c.id !== undefined ? `id=${c.id} ` : ""}between ${c.between[0]} and ${c.between[1]}${
           c.width !== undefined ? ` width ${num(c.width)}` : ""
-        }`,
+        }${c.steps ? ` steps risers ${num(c.steps.risers)} going ${num(c.steps.going)}` : ""}`,
     ),
     ...(s.between ?? []).map((c) => `between ${c.between[0]} and ${c.between[1]} thickness ${num(c.thickness)}`),
   ];
@@ -339,6 +340,7 @@ function emitOpening(o: OpeningJson): string {
   // above refuses it anywhere else, so this needs no second check.
   if (o.kind === "window" && o.sill !== undefined) line += ` sill ${num(o.sill)}`;
   if (o.head !== undefined) line += ` head ${num(o.head)}`;
+  if (o.steps) line += ` steps risers ${num(o.steps.risers)} going ${num(o.steps.going)}`;
   return line;
 }
 

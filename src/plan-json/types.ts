@@ -128,6 +128,8 @@ export interface RoomJson extends InstanceMark {
   /** `floor boards …`: the board field, as resolved (plan frame, the direction in
    *  [0, 180)). Emitted only on a room that writes one; honoured on input. Never beside `floor`. */
   floor_boards?: FloorBoardsJson;
+  /** `floor_offset <mm>`: signed height relative to this storey's floor. Omitted when not written. */
+  floor_offset?: number;
   /** Output-only: floor area in m² (2 dp) — exact (shoelace) for a polygon. Ignored on input. */
   area?: number;
   /** Output-only: the room's floor ring — the rectangle's four corners, or the polygon. */
@@ -141,7 +143,12 @@ export interface WallsFromRoomsJson {
   except?: string[];
   /** `open [id=] between A and B [width]` clauses: the openings they derive are not
    *  listed in `openings`. */
-  open?: Array<{ between: [string, string]; id?: string; width?: number }>;
+  open?: Array<{
+    between: [string, string];
+    id?: string;
+    width?: number;
+    steps?: { risers: number; going: number };
+  }>;
   /** `between A and B thickness t` clauses. */
   between?: Array<{ between: [string, string]; thickness: number }>;
   /** `status <s>` (B3a): the status of every wall the statement derives. Only when written. */
@@ -263,6 +270,8 @@ export interface OpeningJson extends InstanceMark {
   /** Top of the opening above this storey's floor, in mm. Same gating; must sit
    *  above {@link OpeningJson.sill} and no higher than the host wall. */
   head?: number;
+  /** `steps risers <n> going <mm>` on a door or cased opening. Omitted when not written. */
+  steps?: { risers: number; going: number };
 }
 
 /**

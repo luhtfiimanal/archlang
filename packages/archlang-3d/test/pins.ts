@@ -145,6 +145,7 @@ export const NO_GROUND_GLBS: Readonly<Record<string, string>> = {
   "relational.arch": "7e362d0c2bde8853d98be440524a460321ceca62d4a4eaafee277ba5577f4d6b", // RM8.6c: a passage has its lining and casing (was 1ff31ff0)
   "remodel.arch": "3b06753d01a7a80a7cc81be03bbbb5df4c3179f66ae2ee6ec67aafe9e88a0b5e",
   "sheet-notes.arch": "8fb5ebf9aca6be8b8dbe9433b64633539026ed11e169ed5eff7132aaefdc1b0d",
+  "split-level-house.arch": "4f45bb92f78c1b108d6eba8e6a76b699536ca2ee1f2b15377f72d428a108a054",
   "studio.arch": "7a18485af7a7bdd29d138428b5519a8b2b17a4c97ceafc123a822d2f236b1642",
   "terrace-row.arch": "a5112a6c45246c0277e3f973ab62301a143bd0bd1468a6ea04d8393726a8cc1a",
   "themed.arch": "fac44c4b63f2bf89b3cb119d1fe9b481be55a7f3f6fc567e547caa427a3afb80",
@@ -225,6 +226,7 @@ export const NO_STEPS_MESHES: Readonly<Record<string, string>> = {
   "relational.arch": "dfb07b55eb0c9a9245b1b1befde97e5960ce657dfb3c0e8ea68774b3ac84ea91", // RM8.6c: a passage has its lining and casing (was 9d11c6d6)
   "remodel.arch": "ed3c657b58919b14e97e0f3c3d77330f976e98ce4ee4af40dfee95626abec83f",
   "sheet-notes.arch": "5abc4e3d09c8496d45b9d3b5a18acdd20a1f2cb7b19ea20e4c93c4ca6aa28e42",
+  "split-level-house.arch": "1d021cd807bbb70fa9e58c79629924e56ed4d63e5c2c05c9fc4f5967a73a1a52",
   "studio.arch": "4bf7c9c425a909b7fba1d5194103768889c04b4da37b02b0e487a7a11de7da5d",
   "terrace-row.arch": "1f00c95aecaee640d4a2d7e8402842698e0de04089c077025aed70b7f4a0fefd",
   "themed.arch": "3ce4a1ed78d282ba29df63ec76cae5342e2ca06e660b3e5d4f0445f846d9de2e",

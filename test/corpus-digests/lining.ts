@@ -102,7 +102,9 @@ export const LINING = digestTable("LINING", [
   // RM9.621: the wall-thickness figures leave the floor for one line of words (was fdcaf7c6)
   ["6a34971756147b4fe45b8e3d55cb3042647d04f407b86e05e3253ab7e48a108f", "examples/sheet-notes.arch"],
 
-  // RM9.299: fridge redrawn (was 9db92264)
+  // added with the example (#2693)
+  ["08a8d3ebb5d1cfb3ebb8b13d25c5769aa343019d3ca587d9ab2d56bf3ddb1ee6", "examples/split-level-house.arch"],
+
   ["801ad2e1649925be60fa04c8a80d3c028c4eaaa7d06cd2551726c9916d86d03f", "examples/studio.arch"],
 
   // RM1.5b: the north arrow's last decimal rounds a half away from zero (was c3ce52b7); RM9.299: fridge redrawn (was 40188b78)

@@ -42,7 +42,6 @@ import relational from "../../examples/relational.arch?raw";
 import parametric from "../../examples/parametric.arch?raw";
 import knobFlat from "../../examples/knob-flat.arch?raw";
 import accessible from "../../examples/accessible.arch?raw";
-import themed from "../../examples/themed.arch?raw";
 import materials from "../../examples/materials.arch?raw";
 import { LARGE_EXAMPLES } from "./large-examples.js";
 
@@ -181,6 +180,7 @@ const EXAMPLE_ROWS = [
     "Homes",
     "A family house round an open courtyard, furnished with pieces no other example draws: bunk beds and a crib, a hot tub and a fire pit.",
   ],
+  ["split-level-house", "Split-level", "Homes", "Kitchen floor 300 mm above the living room."],
   [
     "townhouse",
     "Townhouse (3 levels)",
@@ -397,6 +397,8 @@ const SHOWCASE_FILES = import.meta.glob<string>(
 /** Basename -> its source loader: the plan's own file, as the static pages publish it (gen-static.mjs). */
 const LAZY_SOURCES: Record<string, () => Promise<string>> = {
   ...LARGE_EXAMPLES,
+  "split-level-house": async () => (await import("../../examples/split-level-house.arch?raw")).default,
+  themed: async () => (await import("../../examples/themed.arch?raw")).default,
   ...Object.fromEntries(
     Object.entries(SHOWCASE_FILES).map(([path, load]) => [
       path.slice(path.lastIndexOf("/") + 1, -".arch".length),
@@ -452,7 +454,6 @@ const SOURCES: Record<string, string> = {
   parametric,
   "knob-flat": knobFlat,
   accessible,
-  themed,
   materials,
 };
 
@@ -492,10 +493,10 @@ export const EXAMPLES: Record<string, string> = Object.fromEntries(
 );
 
 /** On the dev server or without Web Crypto, compare a link or draft to the
- * two deferred top-level sources directly, as when both were bundled. */
+ * deferred top-level sources directly, as when both were bundled. */
 export async function matchLargeExample(src: string): Promise<string | undefined> {
   await Promise.allSettled(
-    Object.keys(LARGE_EXAMPLES).map(async (name) => {
+    [...Object.keys(LARGE_EXAMPLES), "split-level-house", "themed"].map(async (name) => {
       const label = exampleLabelForName(name);
       if (label) await exampleSource(label);
     }),

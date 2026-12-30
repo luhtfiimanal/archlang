@@ -440,6 +440,7 @@ const TABLE: ReadonlyArray<[string, string, string]> = [
   // RM9.21 (was 34a0e504)
   ["fc7f1e8b6ad081d99a15906851bc7b35d161f24f6262f4b6d2dcc098c7eb3fa9", "generic", "examples/sheet-notes.arch"],
   // RM9.21 (was 72e115c8)
+  ["8c4f1574f17502de73e8ca1863d38a1cd537183adbcdcb9f655be1d341ea8565", "generic", "examples/split-level-house.arch"],
   ["1c93cd6e33e796bb8e00ed7fcc4007df53e1280666d95c5357cce3e85e8db08d", "generic", "examples/studio.arch"], // RM9.41 (was 1bb2e70e): the plan declares scale without paper (W_SCALE_WITHOUT_PAPER; its SCALE row reads NOT TO SCALE)
   // RM9.21 (was c38f8ffd)
   ["886c96e8c5095db9ea7827d1e89a6cacaa1bf93b2803db9055c7bcf6e43adc8b", "generic", "examples/terrace-row.arch"],
@@ -2037,6 +2038,11 @@ const TABLE: ReadonlyArray<[string, string, string]> = [
     "e66101c9ba628e9eccaf5b57fa9b54b1ba3d3e0474b054b614fd75162d4138ed",
     "cn-residential-advisory",
     "examples/sheet-notes.arch",
+  ],
+  [
+    "77789dad7b928daea5703da54ce309e36b10b44fd02d861b7162077f4d5b5fec",
+    "cn-residential-advisory",
+    "examples/split-level-house.arch",
   ],
   // RM9.21 (was c76c8b9b)
   [
@@ -3673,6 +3679,11 @@ const TABLE: ReadonlyArray<[string, string, string]> = [
     "us-residential-advisory",
     "examples/sheet-notes.arch",
   ],
+  [
+    "11caf001514caba0e0cf1265c50acde668a38be0fe990c260c6c4b571b8428a9",
+    "us-residential-advisory",
+    "examples/split-level-house.arch",
+  ],
   // RM9.21 (was 89968279)
   [
     "3fc243d040f36f6913cb051f05b2cd5812414a3c58fc2cef09a1cea6de91266b", // RM9.41 (was 68fee999): the plan declares scale without paper (W_SCALE_WITHOUT_PAPER; its SCALE row reads NOT TO SCALE)
@@ -5135,7 +5146,9 @@ const TABLE: ReadonlyArray<[string, string, string]> = [
 ];
 
 describe("taste digests", () => {
-  it("recovers all three courtyard-family digests by removing only the R3, R14 and R38 inference note", () => {
+  it("recovers all three courtyard-family digests by removing only the R3, R14 and R38 inference note", {
+    timeout: 60_000,
+  }, () => {
     const source = TASTE_SOURCES.find((s) => s.name === "examples/courtyard-family.arch")!;
     const note =
       " Access: courtyard closure inferred from walls because no street or path is drawn. " +

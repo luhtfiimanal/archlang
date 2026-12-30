@@ -94,6 +94,7 @@ const BASELINE: [string, string][] = WHOLE.rows([
   "examples/parametric.arch",
   "examples/remodel.arch",
   "examples/sheet-notes.arch",
+  "examples/split-level-house.arch",
   "examples/turning-stair.arch",
   "examples/two-storey.arch",
   "test/fixtures/axes-grid.arch",
