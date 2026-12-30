@@ -96,6 +96,7 @@ export const ELEMENT_EXPRS: ExpressionRows<AstElement> = {
     if (s.label) out.push(s.label);
     pushPoint(out, s.labelAt);
     pushFloor(out, s.floor);
+    if (s.floorOffset) out.push(s.floorOffset);
   },
   door: (s, out) => {
     openingLead(out, s);
@@ -103,6 +104,7 @@ export const ELEMENT_EXPRS: ExpressionRows<AstElement> = {
     if (s.open !== undefined) out.push(s.open);
     if (s.liftHigh !== undefined) out.push(s.liftHigh);
     if (s.head !== undefined) out.push(s.head);
+    if (s.steps) out.push(s.steps.risers, s.steps.going);
   },
   window: (s, out) => {
     openingLead(out, s);
@@ -114,6 +116,7 @@ export const ELEMENT_EXPRS: ExpressionRows<AstElement> = {
     openingLead(out, s);
     out.push(s.width);
     if (s.head !== undefined) out.push(s.head);
+    if (s.steps) out.push(s.steps.risers, s.steps.going);
   },
   furniture: (s, out) => {
     pushPoint(out, s.at);
@@ -205,6 +208,7 @@ export const ELEMENT_EXPRS: ExpressionRows<AstElement> = {
     for (const p of s.pairs ?? []) {
       if (p.kind === "open") {
         if (p.width !== undefined) out.push(p.width);
+        if (p.steps) out.push(p.steps.risers, p.steps.going);
       } else out.push(p.thickness);
     }
   },

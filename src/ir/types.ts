@@ -378,6 +378,8 @@ export interface RRoom extends RBase {
   floor?: FloorMaterial;
   /** `floor boards …`, read only by the drawing and the legend, as {@link RRoom.floor}. */
   boards?: RBoards;
+  /** `floor_offset <mm>`, signed, relative to this storey's floor. Absent when omitted (reads as 0). */
+  floorOffset?: number;
   /** Top-left of the room. For a {@link RRoom.poly} room this is the ring's BOUNDING
    *  BOX corner, so a rect-shaped consumer still reads a truthful extent. */
   at: Point;
@@ -481,6 +483,10 @@ export interface RDoor extends RBase {
    * frame, so a `place` carries them unchanged.
    */
   lift?: { kind: DoorLift; rises?: number; depth: number };
+  /** Written `steps risers going`, evaluated. Absent when omitted or refused. */
+  steps?: import("../passage-steps.js").PassageStepsWritten;
+  /** The passage between two rooms at different floors. Absent when the floors match. */
+  passage?: import("../passage-steps.js").RPassage;
   /**
    * This door's instance frame REFLECTS (`place … mirror`). XOR-composed by `door.transform`.
    * Read only by a `sliding` door, whose fixed panel's track is the product of `slide` and the
@@ -669,6 +675,10 @@ export interface ROpening extends RBase {
    *  Absent when the statement writes none. Internal: the lint rule comparing heads with roof slopes
    *  reads it. */
   _head?: number;
+  /** Written `steps risers going`, evaluated. Absent when omitted or refused. */
+  steps?: import("../passage-steps.js").PassageStepsWritten;
+  /** The passage between two rooms at different floors. Absent when the floors match. */
+  passage?: import("../passage-steps.js").RPassage;
 }
 export interface RFurniture extends RBase {
   kind: "furniture";
@@ -1206,7 +1216,13 @@ export interface RWallsFromRooms extends RBase {
   /** The pair clauses as resolved (rooms, thickness, width), for Plan JSON. Absent when the
    *  statement has none. */
   pairs?: Array<
-    | { kind: "open"; between: [string, string]; id?: string; width?: number }
+    | {
+        kind: "open";
+        between: [string, string];
+        id?: string;
+        width?: number;
+        steps?: import("../passage-steps.js").PassageStepsWritten;
+      }
     | { kind: "thickness"; between: [string, string]; thickness: number }
   >;
 }
@@ -1370,6 +1386,12 @@ export interface ResolvedPlan {
    * Internal: never serialized into the Scene/SVG/exports.
    */
   _heightsAuthored: boolean;
+  /**
+   * Did the SOURCE write `floor_offset` on any room? Opens `describe().heights` and
+   * `heights.rooms[]` without setting {@link _heightsAuthored}, so openings keep their
+   * historical height keys. Whole-plan, as {@link _heightsAuthored} is.
+   */
+  _floorOffsetsAuthored?: true;
   /**
    * The storey has a written, accepted `height`, its own `level` header's or the plan's: {@link storeyHeight}
    * is then no default, so the storey above may be measured from a surface below it

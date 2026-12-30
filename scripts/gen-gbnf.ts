@@ -511,7 +511,7 @@ function rules(): [string, string][] {
     // `room-label`. Its clauses come in any order, as a `room`'s do, `size` once among them.
     ["strip-room", `"room" rws id-opt ${anyOrder("strip-room-clause", "strip-room-size")}`],
     ["strip-room-size", `"size" ws strip-size`],
-    ["strip-room-clause", `strip-label | room-uses | room-floor`],
+    ["strip-room-clause", `strip-label | room-uses | room-floor | room-floor-offset`],
     ["strip-label", `"label" ws string`],
     ["strip-size", `expr ( ws "x" ws expr )?`],
 
@@ -572,7 +572,8 @@ function rules(): [string, string][] {
     ["room-clear-clause", `room-clause | room-faces`],
     ["room-faces", `"faces" rws ( ${litAlt(ROOM_EDGES)} ) rws ( ${litAlt(ROOM_FACE_CLASSES)} )`],
     ["room-tail", anyOrder("room-clause")],
-    ["room-clause", `room-label | room-uses | room-floor`],
+    ["room-clause", `room-label | room-uses | room-floor | room-floor-offset`],
+    ["room-floor-offset", `"floor_offset" ws expr`],
     // THREE vertices minimum, not two — `parseRoom` fails outright below three
     // ("A polygon room needs at least three vertices"), and a two-point ring is
     // exactly the degenerate thing a decoder would otherwise be free to emit.
@@ -623,6 +624,7 @@ function rules(): [string, string][] {
         `"head" ws expr`,
         "on-landing",
         "door-kind",
+        "passage-steps",
       ].join(" | "),
     ],
     // `on <stair>.landing [<n>]` after the placement: where the door stands, not which wall it is in.
@@ -648,7 +650,8 @@ function rules(): [string, string][] {
       "opening-stmt",
       `"opening" rws id-opt ( opening-free-pos ${anyOrder("opening-free-clause", "opening-width")} | ( opening-hosted-pos | opening-edge-pos | opening-between-pos ) ${anyOrder("opening-clause", "opening-width")} )`,
     ],
-    ["opening-clause", `"head" ws expr`],
+    ["opening-clause", `"head" ws expr | passage-steps`],
+    ["passage-steps", `"steps" rws "risers" ws expr rws "going" ws expr`],
     ["opening-free-clause", `opening-clause | opening-wall`],
     ["opening-width", `"width" ws expr`],
     /*
@@ -867,7 +870,7 @@ function rules(): [string, string][] {
     ],
     [
       "walls-clause",
-      `"except" rws ident ( rws ident )* | "open" rws id-opt "between" rws ident rws "and" rws ident ( rws "width" rws expr )? | "between" rws ident rws "and" rws ident rws "thickness" rws expr`,
+      `"except" rws ident ( rws ident )* | "open" rws id-opt "between" rws ident rws "and" rws ident ( rws "width" rws expr )? ( rws passage-steps )? | "between" rws ident rws "and" rws ident rws "thickness" rws expr`,
     ],
 
     // ---- shared clause pieces -------------------------------------------

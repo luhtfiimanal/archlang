@@ -217,6 +217,11 @@ export const PLAN_JSON_SCHEMA = /* @__PURE__ */ pure(() => ({
             description:
               "`floor <pattern>`: the hatch the room's floor is drawn with. A drawing fact: no area, use or rule reads it. Omitted when not written.",
           },
+          floor_offset: {
+            type: "number",
+            description:
+              "`floor_offset <mm>`: signed height of this room's floor relative to its storey, in millimetres. Positive is up. Omitted when not written (the storey floor).",
+          },
           floor_boards: {
             type: "object",
             additionalProperties: false,
@@ -320,6 +325,16 @@ export const PLAN_JSON_SCHEMA = /* @__PURE__ */ pure(() => ({
                 type: "number",
                 exclusiveMinimum: 0,
                 description: "Opening width in millimetres, centred on the clear span.",
+              },
+              steps: {
+                type: "object",
+                additionalProperties: false,
+                required: ["risers", "going"],
+                description: "`steps risers <n> going <mm>` on the derived opening.",
+                properties: {
+                  risers: { type: "integer", minimum: 1, maximum: 64 },
+                  going: { type: "number", exclusiveMinimum: 0 },
+                },
               },
             },
           },
@@ -499,6 +514,17 @@ export const PLAN_JSON_SCHEMA = /* @__PURE__ */ pure(() => ({
             maximum: MAX_HEIGHT,
             description:
               "Top of the opening above this storey's floor, in millimetres — 2100 for a door or a window, the host wall's own height for a cased opening. Must be above `sill` and no higher than the host wall. Draws nothing.",
+          },
+          steps: {
+            type: "object",
+            additionalProperties: false,
+            required: ["risers", "going"],
+            description:
+              "`steps risers <n> going <mm>`: a flight in the lower of the two rooms this passage joins. Door or cased opening only. Omitted when not written.",
+            properties: {
+              risers: { type: "integer", minimum: 1, maximum: 64, description: "Riser count, 1 to 64." },
+              going: { type: "number", exclusiveMinimum: 0, description: "Tread depth in millimetres." },
+            },
           },
         },
       },

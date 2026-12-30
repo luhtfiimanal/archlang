@@ -390,6 +390,10 @@ export interface RoomNode extends NodeBase {
   kind: "room";
   /** `floor tile`: a hatch over the room's floor. A drawing fact. */
   floor?: FloorClause;
+  /** `floor_offset <mm>`: signed height relative to this storey's floor. Absent when omitted (0). */
+  floorOffset?: Expr;
+  /** Byte span of the `floor_offset` clause, for its diagnostics. */
+  floorOffsetSpan?: Span;
   /** Absolute top-left corner. Mutually exclusive with {@link RoomNode.rel} and
    *  {@link RoomNode.polygon}; exactly one of the three is present. The absolute path
    *  is the default and is unchanged. */
@@ -565,6 +569,8 @@ export interface DoorNode extends NodeBase {
   head?: Expr;
   /** Byte span of the `head` clause, for its two refusals. */
   headSpan?: Span;
+  /** `steps risers <n> going <mm>`: a flight in the lower of the two rooms this door joins. */
+  steps?: import("./passage-steps.js").PassageStepsNode;
 }
 
 export interface WindowNode extends NodeBase {
@@ -617,6 +623,8 @@ export interface OpeningNode extends NodeBase {
   head?: Expr;
   /** Byte span of the `head` clause. */
   headSpan?: Span;
+  /** `steps risers <n> going <mm>`: a flight in the lower of the two rooms this opening joins. */
+  steps?: import("./passage-steps.js").PassageStepsNode;
 }
 
 /**
@@ -1258,6 +1266,9 @@ export interface RouteNode extends NodeBase {
 export interface StripRoomChild {
   /** `floor <pattern>`, carried to the room the strip expands to. */
   floor?: FloorClause;
+  /** `floor_offset <mm>`, carried to the room the strip expands to. */
+  floorOffset?: Expr;
+  floorOffsetSpan?: Span;
   id: string;
   /** Main-axis extent (width for a right/left strip, height for a down/up strip). */
   main: Expr;
@@ -1471,6 +1482,8 @@ export type WallsPairClause =
       a: WallsPairRoom;
       b: WallsPairRoom;
       width?: Expr;
+      /** `steps risers <n> going <mm>` on the derived opening. */
+      steps?: import("./passage-steps.js").PassageStepsNode;
       span: Span;
     }
   | { kind: "thickness"; a: WallsPairRoom; b: WallsPairRoom; thickness: Expr; span: Span };

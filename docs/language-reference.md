@@ -1356,7 +1356,7 @@ wall id=spine partition thickness 200 load_bearing { (4500,0) (4500,6000) }   # 
 ```
 walls from rooms exterior <mm> partition <mm> [{
   except <room> …
-  open [id=<name>] between <A> and <B> [width <mm>]
+  open [id=<name>] between <A> and <B> [width <mm>] [steps risers <n> going <mm>]
   between <A> and <B> thickness <mm>
 }]
 ```
@@ -1722,10 +1722,10 @@ it always did, so each draws, describes and lints byte for byte as its `on <wall
 ### Room
 
 ```
-room [id=<id>] at (x,y) size <w>x<h> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>]
-room [id=<id>] <right-of|left-of|below|above> <ref> [align <edge>] [gap <mm>] size <w>x<h> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>]
-room [id=<id>] polygon (x,y) (x,y) (x,y) … [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>]
-room [id=<id>] circle at (cx,cy) radius <mm> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>]
+room [id=<id>] at (x,y) size <w>x<h> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>] [floor_offset <mm>]
+room [id=<id>] <right-of|left-of|below|above> <ref> [align <edge>] [gap <mm>] size <w>x<h> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>] [floor_offset <mm>]
+room [id=<id>] polygon (x,y) (x,y) (x,y) … [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>] [floor_offset <mm>]
+room [id=<id>] circle at (cx,cy) radius <mm> [label "<text>" [at (x,y)]] [uses <kind>…] [floor <pattern>] [floor_offset <mm>]
 ```
 
 A rectangle — or [any simple polygon](#polygonal-rooms-v123), or a
@@ -1776,6 +1776,22 @@ of furniture; the fitted floor is `carpeting`.)
 A floor is a drawing fact: `describe()` and `lint()` read the plan as if it were not there, and Plan
 JSON carries it as `rooms[].floor`. A word that is not one of the seven draws no pattern and raises
 `W_UNKNOWN_MATERIAL`, a compile warning that `describe --json` and `validate` report and `lint()` does not.
+
+**`floor_offset` raises or lowers the room's floor.** `floor_offset <mm>` is a signed length
+relative to the room's own storey: positive is up, omitted is 0. It is not grid-snapped.
+The storey's `elevation`, the datum, `site { ground }` and `terrain` never set it. A magnitude
+at least the storey height, or one that leaves no clear height, is `E_ROOM_FLOOR_OFFSET`. Overlapping
+rooms at different offsets are `E_ROOM_FLOOR_OFFSET_OVERLAP`. Writing the clause opens
+`describe().heights` and adds `heights.rooms[]` (`id`, `floor_offset`, `elevation`, and
+`clear_height` when known). The default plan draws a thin change-of-level line and prints no
+number (ADR 0021). `--overlay floor-levels` prints `+0.30`, `−0.30` or `±0.00` on each room.
+Plan JSON carries the written value as `rooms[].floor_offset`.
+
+**`steps` join two rooms at different floors.** `steps risers <n> going <mm>` on a
+`door`, an `opening`, or `open between` draws a flight in the lower room, as wide as
+the passage and `(risers - 1) × going` deep. The two rooms give the direction and the
+height. One riser is a threshold. The same floors refuse the clause. An exterior door
+keeps outdoor `steps`.
 
 **Where the name goes.** By default at the room's own centre — the rectangle's, the
 circle's, or [a polygon's area centroid](#polygonal-rooms-v123) — and a name that would
@@ -2315,8 +2331,8 @@ strip down at (4000,0) gap 0 width 3000 {
 ### Door
 
 ```
-door [id=<id>] [<kind>] at (x,y) width <mm> [wall <ref>] [hinge left|right|near start|end] [swing in|out|inward|outward|into <room>] [slide left|right|both] [open <0..1>]
-door [id=<id>] [<kind>] on <wall> at <pos> width <mm> [hinge …] [swing …] [slide …] [open …]
+door [id=<id>] [<kind>] at (x,y) width <mm> [wall <ref>] [hinge left|right|near start|end] [swing in|out|inward|outward|into <room>] [slide left|right|both] [open <0..1>] [steps risers <n> going <mm>]
+door [id=<id>] [<kind>] on <wall> at <pos> width <mm> [hinge …] [swing …] [slide …] [open …] [steps risers <n> going <mm>]
 ```
 
 Drawn as an opening in the host wall, the open leaf as a thin **slab** (about 40 mm,
@@ -2735,8 +2751,8 @@ plan "Window kinds" {
 ### Opening (v1.3)
 
 ```
-opening [id=<id>] at (x,y) width <mm> [wall <ref>]
-opening [id=<id>] on <wall> at <pos> width <mm>
+opening [id=<id>] at (x,y) width <mm> [wall <ref>] [steps risers <n> going <mm>]
+opening [id=<id>] on <wall> at <pos> width <mm> [steps risers <n> going <mm>]
 ```
 
 A **cased, leaf-less gap** — it voids the wall like a door does, but draws no leaf

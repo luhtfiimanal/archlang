@@ -87,6 +87,12 @@ const ELEMENT_DOCS: Readonly<Record<ElementKind, Required<Pick<ElementDef, "doc"
         optional: true,
         doc: "Explicit label/area anchor — overrides the automatic centroid/pole placement.",
       },
+      {
+        name: "floor_offset",
+        type: "number",
+        optional: true,
+        doc: "Signed floor height in mm relative to this storey (positive up). Not grid-snapped.",
+      },
     ],
   },
   door: {
@@ -126,6 +132,12 @@ const ELEMENT_DOCS: Readonly<Record<ElementKind, Required<Pick<ElementDef, "doc"
         optional: true,
         doc: "Stand on that landing of a turning stair, not on the floor.",
       },
+      {
+        name: "steps",
+        type: "risers <n> going <mm>",
+        optional: true,
+        doc: "A flight in the lower of the two rooms, when their floors differ.",
+      },
     ],
   },
   window: {
@@ -148,6 +160,12 @@ const ELEMENT_DOCS: Readonly<Record<ElementKind, Required<Pick<ElementDef, "doc"
       { name: "at", type: "point", doc: "Center position (x, y) in mm." },
       { name: "width", type: "number", doc: "Opening width in mm." },
       { name: "wall", type: "name", optional: true, doc: "Host wall by id or category (else nearest)." },
+      {
+        name: "steps",
+        type: "risers <n> going <mm>",
+        optional: true,
+        doc: "A flight in the lower of the two rooms, when their floors differ.",
+      },
     ],
   },
   furniture: {

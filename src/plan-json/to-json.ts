@@ -94,6 +94,7 @@ function pairsJson(stmt: RWallsFromRooms): Pick<WallsFromRoomsJson, "open" | "be
         between: [c.between[0], c.between[1]],
         ...(c.id !== undefined ? { id: c.id } : {}),
         ...(c.width !== undefined ? { width: c.width } : {}),
+        ...(c.steps ? { steps: { risers: c.steps.risers, going: c.steps.going } } : {}),
       });
     else between.push({ between: [c.between[0], c.between[1]], thickness: c.thickness });
   }
@@ -259,6 +260,7 @@ export function resolvedToJson(
       // As written (RM3.1): the key exists only on a room that writes `floor`, so every other
       // payload is unchanged.
       ...(r.floor !== undefined ? { floor: r.floor } : {}),
+      ...(r.floorOffset !== undefined ? { floor_offset: r.floorOffset } : {}),
       ...(r.boards
         ? {
             floor_boards: {
@@ -388,6 +390,8 @@ export function resolvedToJson(
         base.lift = e.lift.kind;
         if (e.lift.kind === "high") base.lift_high = e.lift.rises;
       }
+      if ((e.kind === "door" || e.kind === "opening") && e.steps)
+        base.steps = { risers: e.steps.risers, going: e.steps.going };
       return { ...base, ...mark(e) };
     });
 
